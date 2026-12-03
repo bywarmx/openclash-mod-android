@@ -58,8 +58,13 @@ Cliente Android nativo estilo **OpenClash Mod (`v0.47.110-Android`)** con motor 
 - En **Config Subscribe** agrega URLs de suscripciones Clash YAML y actualízalas en 1 clic.
 - En **Config Manage** administra perfiles guardados, importa `.yaml` locales, edita reglas individuales, o exporta/restaura un **Backup `.json`** completo hacia tu carpeta `Descargas`.
 
-### 6. Compartir conexión por LAN / Hotspot (Opcional)
-- Ve a **Plugin Settings → Traffic Control** o **Dashboard Settings**, cambia **Listen IP** a `0.0.0.0` y pulsa **Commit & Apply Settings**. Otros dispositivos en tu misma red podrán usar el proxy HTTP Mix (`<IP_telefono>:7890`) o SOCKS5 (`<IP_telefono>:1070`).
+### 6. Modos `VPN ON` vs `Local` (Android VPN TUN)
+En **Overviews → Android VPN (TUN)** puedes alternar entre dos modos:
+- **`VPN ON` (por defecto):** Inicia `OpenClashVpnService` (`tun0` + `hev-socks5-tunnel` + `MapDNS`) y tuneliza **todo el tráfico de las aplicaciones del teléfono** automáticamente a través del Gateway Xray (`127.0.0.1:1070`).
+- **`Local` (`Solo Proxy Local`):** Apaga la VPN del sistema Android (tu teléfono navega directo por Wi-Fi/datos sin ícono VPN), **pero mantiene encendido el Router Xray y los servidores** escuchando en:
+  - **SOCKS5:** `<Listen IP>:1070`
+  - **HTTP Mix Proxy:** `<Listen IP>:7890`
+  - Úsalo cuando quieras configurar el proxy manualmente solo en una app/navegador específico o para **compartir la conexión por Hotspot / Wi-Fi LAN** hacia una PC u otro dispositivo (cambiando **Listen IP** a `0.0.0.0` en **Plugin Settings → Traffic Control** o **Dashboard Settings**, pulsando **Commit & Apply Settings** y conectando el otro equipo a `<IP_telefono>:7890` o `:1070`).
 
 ---
 
